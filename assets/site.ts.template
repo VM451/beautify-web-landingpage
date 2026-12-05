@@ -1,0 +1,50 @@
+// Copy to src/data/site.ts — the single content model.
+// Owner edits this file to change copy without touching layouts.
+export const site = {
+  appName: "Example App",
+  tagline: "One-line value proposition.",
+  description:
+    "130-170 word self-contained hero intro: what the app does, who it is for, platforms, price if public. Answer-first, concrete facts.",
+  cta: { label: "Download on the App Store", url: "https://apps.apple.com/app/id000000000" },
+  legal: {
+    privacy: "https://example.com/privacy",
+    support: "https://example.com/support",
+  },
+  features: [
+    {
+      title: "Feature One",
+      body: "130-170 word self-contained block: what it does, how, concrete facts. Answer-first.",
+    },
+    {
+      title: "Feature Two",
+      body: "130-170 word self-contained block.",
+    },
+    {
+      title: "Feature Three",
+      body: "130-170 word self-contained block.",
+    },
+  ],
+  faq: [
+    { q: "Which platforms are supported?", a: "Direct answer with requirements and versions." },
+    { q: "How much does it cost?", a: "Direct answer with real pricing or free tier facts." },
+  ],
+  socialProof: [
+    // Only real quotes. Delete section if none.
+    // { quote: "…", author: "…", source: "…" },
+  ],
+  seo: {
+    title: "Example App — one-line value",
+    description: "Unique meta description, ~150 chars, plain facts.",
+    canonical: "https://example.com/",
+    ogImage: "/og.png",
+  },
+  brand: {
+    developerName: "Example Studio",
+    sameAs: [
+      "https://apps.apple.com/developer/example/id000000000",
+      "https://x.com/example",
+    ],
+    lastUpdated: "2026-01-01",
+  },
+};
+export type Site = typeof site;

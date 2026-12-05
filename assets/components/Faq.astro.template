@@ -1,0 +1,15 @@
+---
+import { site } from "../data/site.ts";
+const { faq = [] } = Astro.props as { faq?: typeof site.faq };
+const items = faq.length ? faq : site.faq;
+---
+
+<section aria-labelledby="faq-heading">
+  <h2 id="faq-heading">FAQ</h2>
+  {items.map((item) => (
+    <details>
+      <summary>{item.q}</summary>
+      <p>{item.a}</p>
+    </details>
+  ))}
+</section>

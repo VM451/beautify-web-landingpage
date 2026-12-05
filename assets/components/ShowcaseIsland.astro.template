@@ -1,0 +1,26 @@
+---
+// Motion showcase island wrapper. Static poster first; animates only
+// when motion is wanted and supported. Adapt to the project motion idea.
+---
+
+<section aria-labelledby="showcase-heading">
+  <h2 id="showcase-heading">See it in action</h2>
+  <div class="showcase" data-showcase>
+    <img
+      src="/preview-poster.webp"
+      alt="Animated preview poster"
+      width="1200"
+      height="800"
+      loading="lazy"
+    />
+    <div class="showcase-anim" hidden></div>
+    <button type="button" data-showcase-pause hidden>Pause animation</button>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector("[data-showcase]");
+  if (root && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    import("./showcase-anim.js").then((m) => m.init(root));
+  }
+</script>

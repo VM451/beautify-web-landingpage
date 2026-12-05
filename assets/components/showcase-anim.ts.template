@@ -1,0 +1,21 @@
+// Lazy-loaded island script: transform/opacity only, with pause control.
+// Replace with the project's one motion idea (Motion or GSAP allowed).
+export function init(root: Element) {
+  const anim = root.querySelector<HTMLElement>(".showcase-anim");
+  const poster = root.querySelector("img");
+  const btn = root.querySelector<HTMLButtonElement>("[data-showcase-pause]");
+  if (!anim || !poster || !btn) return;
+  anim.hidden = false;
+  btn.hidden = false;
+  let playing = true;
+  anim.animate(
+    [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }],
+    { duration: 600, easing: "ease-out", fill: "both" }
+  );
+  const effects = anim.getAnimations();
+  btn.addEventListener("click", () => {
+    playing = !playing;
+    effects.forEach((a) => (playing ? a.play() : a.pause()));
+    btn.textContent = playing ? "Pause animation" : "Play animation";
+  });
+}

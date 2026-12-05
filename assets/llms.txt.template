@@ -1,0 +1,21 @@
+# {{APP_NAME}}
+
+> {{ONE_PARAGRAPH_DESCRIPTION_50_80_WORDS}}
+
+## Pages
+
+- Home: {{CANONICAL_URL}}
+- Privacy: {{PRIVACY_URL}}
+- Support: {{SUPPORT_URL}}
+
+## Get the app
+
+- App Store: {{APP_STORE_URL}}
+
+## Summary
+
+- Platforms: {{PLATFORMS_AND_REQUIREMENTS}}
+- Price: {{PRICE_OR_FREE_TIER}}
+- Developer: {{DEVELOPER_NAME}}
+- Contact/support: {{SUPPORT_URL}}
+- Last updated: {{YYYY_MM_DD}}

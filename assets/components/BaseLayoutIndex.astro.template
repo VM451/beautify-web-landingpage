@@ -1,0 +1,59 @@
+---
+import { site } from "../data/site.ts";
+import Hero from "../components/Hero.astro";
+import Features from "../components/Features.astro";
+import ShowcaseIsland from "../components/ShowcaseIsland.astro";
+import Faq from "../components/Faq.astro";
+import FinalCtaFooter from "../components/FinalCtaFooter.astro";
+
+const canonical = site.seo.canonical;
+const softwareSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: site.appName,
+  description: site.seo.description,
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "macOS",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  url: canonical,
+};
+const orgSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.brand.developerName,
+  url: canonical,
+  sameAs: site.brand.sameAs,
+};
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.seo.title}</title>
+    <meta name="description" content={site.seo.description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={site.seo.title} />
+    <meta property="og:description" content={site.seo.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={site.seo.ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(softwareSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+  </head>
+  <body>
+    <main>
+      <Hero />
+      <Features />
+      <ShowcaseIsland />
+      <Faq />
+      <FinalCtaFooter />
+    </main>
+  </body>
+</html>
+<!--
+  NOTE: only include operatingSystem / price / rating values that are real
+  and current. Delete offers/aggregateRating fields you cannot verify.
+  Reorder sections to match the chosen archetype in DESIGN.md.
+-->

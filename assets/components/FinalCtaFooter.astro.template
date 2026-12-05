@@ -1,0 +1,17 @@
+---
+import { site } from "../data/site.ts";
+---
+
+<section aria-labelledby="cta-heading">
+  <h2 id="cta-heading">Get {site.appName}</h2>
+  <p>{site.tagline}</p>
+  <a class="cta" href={site.cta.url}>{site.cta.label}</a>
+</section>
+
+<footer>
+  <nav aria-label="Legal">
+    <a href={site.legal.privacy}>Privacy</a>
+    <a href={site.legal.support}>Support</a>
+  </nav>
+  <p>{site.brand.developerName} — Last updated {site.brand.lastUpdated}</p>
+</footer>

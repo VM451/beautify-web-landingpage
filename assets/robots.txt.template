@@ -1,0 +1,18 @@
+# Public marketing page: AI crawlers allowed by default.
+# Owner choice recorded in brief.md — flip any line to Disallow to block.
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: {{CANONICAL_URL}}/sitemap-index.xml

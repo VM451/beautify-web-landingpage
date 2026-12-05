@@ -1,0 +1,20 @@
+---
+import { site } from "../data/site.ts";
+---
+
+<header class="hero">
+  <div class="hero-copy">
+    <h1>{site.appName} — {site.tagline}</h1>
+    <p>{site.description}</p>
+    <a class="cta" href={site.cta.url}>{site.cta.label}</a>
+  </div>
+  <div class="hero-visual">
+    <img
+      src="/hero-preview.webp"
+      alt={`${site.appName} product preview`}
+      width="1200"
+      height="800"
+      fetchpriority="high"
+    />
+  </div>
+</header>
